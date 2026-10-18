@@ -21,7 +21,7 @@ clone:
 
 steps:
   go-check:
-    image: golang:1.22
+    image: golang:1.26
     commands:
       - cd server && go vet ./... && go build ./...
       - cd ../cli && go vet ./... && go build ./...
