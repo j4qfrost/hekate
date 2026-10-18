@@ -21,14 +21,16 @@ The durable artifact. Even if every other milestone slips, this one is real.
 
 The minimum that makes hekate useful as a federated indexer.
 
-- [ ] Firehose subscriber (filtered to `app.hekate.*`)
-- [ ] Indexer: events table → typed tables, idempotent
-- [ ] Recurrence expander: 90-day horizon, daily tick
-- [ ] Read API: `/venues`, `/slots`, `/events` with bbox + radius + filters
-- [ ] PostGIS migrations + sqlc-generated queries
-- [ ] Integration tests (testcontainers-go) green
-- [ ] Self-host smoke green
-- [ ] **Reads at least one external PDS's records end-to-end**
+- [x] Firehose subscriber (filtered to `app.hekate.*`) — `firehose.IndigoSource`, wired in `cmd/hekate-server`
+- [x] Indexer: events table → typed tables, idempotent — `index.PgWriter` upserts `ON CONFLICT (did, rkey)`; PgWriter tests green against PostGIS 16-3.4
+- [ ] Recurrence expander: 90-day horizon, daily tick — *partial:* `recurrence` package + unit tests exist; not scheduled from `cmd/hekate-server`, no slot materialisation
+- [ ] Read API: `/venues`, `/slots`, `/events` with bbox + radius + filters — *stubbed:* routes return `501 not_implemented`
+- [ ] PostGIS migrations + sqlc-generated queries — *partial:* goose migrations `0001`/`0002` exist; `server/queries/` empty (hand-written pgx); nothing applies migrations in `deploy/`
+- [ ] Integration tests (testcontainers-go) green — *partial:* PgWriter tests pass but are env-gated on `HEKATE_TEST_DATABASE_URL`, not testcontainers
+- [ ] Self-host smoke green — *broken:* `server/Dockerfile` builds on `golang:1.22-alpine`, `server/go.mod` requires `go 1.26`
+- [ ] **Reads at least one external PDS's records end-to-end** — test exists (`make server-integration-test`, needs `HEKATE_TEST_HANDLE` + `HEKATE_TEST_APP_PASSWORD`); compiles and skips cleanly, never run green. Exercises firehose → indexer into an in-memory writer, not Postgres or the read API
+
+*Status audited 2026-10-18 by running lex-validate, server + CLI tests, PgWriter tests on PostGIS, and the self-host build.*
 
 **Kill criterion (precommitted):** if M1 has not shipped reads-from-external-PDS by **2026-10-29**, scope down to lexicons-only and pause. This is not negotiable mid-flight.
 
