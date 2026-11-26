@@ -36,7 +36,7 @@ services:
   # One-shot: applies server/migrations/*.sql against postgres on each
   # bring-up. goose is idempotent — already-applied migrations are skipped.
   goose:
-    image: golang:1.22-alpine
+    image: golang:1.26-alpine
     depends_on:
       postgres:
         condition: service_healthy
