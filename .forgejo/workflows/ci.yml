@@ -1,0 +1,57 @@
+# Forgejo Actions CI for hekate — Go server + Next.js TS web (multi-toolchain).
+
+name: ci
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+  push:
+    branches:
+    - feat/*
+    - main
+    - master
+
+defaults:
+  run:
+    shell: sh
+
+jobs:
+  go-check:
+    runs-on: docker
+    container:
+      image: golang:1.26
+    steps:
+      - name: checkout
+        # Fleet checkout (CI-MIGRATION-RUNBOOK.md): job images may lack git/node.
+        uses: docker://alpine/git:2.54.1
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        with:
+          entrypoint: /bin/sh
+          args: -ec "u=${FORGE_CLONE_BASE:-https://git.legionofweird.dev}; u=${u%%://*}://ci:$TOKEN@${u#*://}/$REPO.git; git init -q; git fetch -q --depth=1 $u $SHA || git fetch -q --depth=1 $u $REF; git checkout -qf FETCH_HEAD"
+      - name: go-check
+        run: |
+          cd server && go vet ./... && go build ./...
+          cd ../cli && go vet ./... && go build ./...
+  lex-validate:
+    runs-on: docker
+    needs: [go-check]
+    container:
+      image: node:20
+    steps:
+      - name: checkout
+        # Fleet checkout (CI-MIGRATION-RUNBOOK.md): job images may lack git/node.
+        uses: docker://alpine/git:2.54.1
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        with:
+          entrypoint: /bin/sh
+          args: -ec "u=${FORGE_CLONE_BASE:-https://git.legionofweird.dev}; u=${u%%://*}://ci:$TOKEN@${u#*://}/$REPO.git; git init -q; git fetch -q --depth=1 $u $SHA || git fetch -q --depth=1 $u $REF; git checkout -qf FETCH_HEAD"
+      - name: lex-validate
+        run: |
+          cd web && (test -f package.json && (corepack enable && pnpm install --frozen-lockfile && pnpm typecheck) || echo "(no web/package.json)")
