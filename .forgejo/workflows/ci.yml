@@ -39,7 +39,8 @@ jobs:
     runs-on: docker
     needs: [go-check]
     container:
-      image: node:20
+      # web/package.json requires Node >= 22; the image also ships python3.
+      image: node:22
     steps:
       - name: checkout
         # Fleet checkout (CI-MIGRATION-RUNBOOK.md): job images may lack git/node.
@@ -53,5 +54,13 @@ jobs:
           entrypoint: /bin/sh
           args: -ec "u=${FORGE_CLONE_BASE:-https://git.legionofweird.dev}; u=${u%%://*}://ci:$TOKEN@${u#*://}/$REPO.git; git init -q; git fetch -q --depth=1 $u $SHA || git fetch -q --depth=1 $u $REF; git checkout -qf FETCH_HEAD"
       - name: lex-validate
+        run: python3 scripts/lex_validate.py lexicons/app/hekate/*.json
+      - name: web
+        # No `|| echo` fallback: a failing step must fail the job (#3).
         run: |
-          cd web && (test -f package.json && (corepack enable && pnpm install --frozen-lockfile && pnpm typecheck) || echo "(no web/package.json)")
+          cd web
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm lint
+          pnpm test
