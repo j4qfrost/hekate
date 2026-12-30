@@ -13,26 +13,28 @@ The durable artifact. Even if every other milestone slips, this one is real.
 - [x] `lexicons/app/hekate/{venue,slot,recurrence,event,rsvp}.json`
 - [x] `docs/SPEC.md` narrative spec
 - [x] `docs/adr/0001-pin-atproto-sdk-versions.md`
-- [ ] `make lex-validate` passes against upstream lexicon meta-schema
+- [x] `make lex-validate` passes against the pinned AT Protocol meta-schema (5/5, 2026-12-30)
 - [ ] First-pass review by ATProto-aware reviewer (community or maintainer)
 - [ ] Tag `lexicon-v0.1.0`
 
-## M1: Server v0.1 *(by 2026-10-29 — kill date)*
+## M1: Server v0.1 *(paused after the 2026-10-29 cutoff)*
 
-The minimum that makes hekate useful as a federated indexer.
+The minimum that would make hekate useful as a federated indexer. No evidence of a shipped external-PDS read was found in the repository or release tags as of 2026-12-30, so the documented lexicons-only fallback applies. The following checklist records the state of the paused implementation; it is not a commitment to resume it.
 
-- [ ] Firehose subscriber (filtered to `app.hekate.*`)
-- [ ] Indexer: events table → typed tables, idempotent
-- [ ] Recurrence expander: 90-day horizon, daily tick
-- [ ] Read API: `/venues`, `/slots`, `/events` with bbox + radius + filters
-- [ ] PostGIS migrations + sqlc-generated queries
-- [ ] Integration tests (testcontainers-go) green
-- [ ] Self-host smoke green
-- [ ] **Reads at least one external PDS's records end-to-end**
+- [x] Firehose subscriber (filtered to `app.hekate.*`) — `firehose.IndigoSource`, wired in `cmd/hekate-server`
+- [x] Indexer: events table → typed tables, idempotent — `index.PgWriter` upserts `ON CONFLICT (did, rkey)`; PgWriter tests green against PostGIS 16-3.4
+- [ ] Recurrence expander: 90-day horizon, daily tick — *partial:* `recurrence` package + unit tests exist; not scheduled from `cmd/hekate-server`, no slot materialisation
+- [ ] Read API: `/venues`, `/slots`, `/events` with bbox + radius + filters — *stubbed:* routes return `501 not_implemented`
+- [ ] PostGIS migrations + sqlc-generated queries — *partial:* goose migrations `0001`/`0002` exist; PgWriter uses hand-written pgx. The companion Compose stack applies the migrations; the main self-host stack does not.
+- [ ] Integration tests (testcontainers-go) green — *partial:* PgWriter tests are env-gated on `HEKATE_TEST_DATABASE_URL`, not testcontainers.
+- [ ] Self-host smoke green — the Go image mismatch from the October audit was fixed in #6. That fix alone is not evidence of an end-to-end self-host pass.
+- [ ] **Reads at least one external PDS's records end-to-end** — `make server-integration-test` requires `HEKATE_TEST_HANDLE` and `HEKATE_TEST_APP_PASSWORD`. No passing external run was found. This test exercises firehose → indexer into an in-memory writer, not Postgres or the read API.
+
+*Implementation audited on 2026-10-18; deployment and release claims reviewed against Forgejo main on 2026-12-30.*
 
 **Kill criterion (precommitted):** if M1 has not shipped reads-from-external-PDS by **2026-10-29**, scope down to lexicons-only and pause. This is not negotiable mid-flight.
 
-## M2: CLI v0.1 *(concurrent with M1)*
+## M2: CLI v0.1 *(deferred under the lexicons-only fallback)*
 
 The v0.1 reference client. Promoted from "stall insurance" to first-class per the salt-mines panel.
 
