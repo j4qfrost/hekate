@@ -3,8 +3,8 @@ import { HekateClient } from './api';
 
 describe('HekateClient', () => {
   it('healthz returns true on {ok:true}', async () => {
-    const fetchMock = vi.fn(async () =>
-      new Response(JSON.stringify({ ok: true }), { status: 200 })
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 })
     );
     vi.stubGlobal('fetch', fetchMock);
 

@@ -39,29 +39,29 @@ type Recurrence struct {
 }
 
 type Slot struct {
-	DID            string
-	RKey           string
-	VenueURI       string
-	RecurrenceURI  *string
-	Start          time.Time
-	End            time.Time
-	Status         string // "open" | "claimed" | "cancelled"
-	ClaimedByURI   *string
-	Notes          string
-	CreatedAt      time.Time
+	DID           string
+	RKey          string
+	VenueURI      string
+	RecurrenceURI *string
+	Start         time.Time
+	End           time.Time
+	Status        string // "open" | "claimed" | "cancelled"
+	ClaimedByURI  *string
+	Notes         string
+	CreatedAt     time.Time
 }
 
 type Event struct {
-	DID          string
-	RKey         string
-	SlotURI      string
-	Title        string
-	Description  string
-	Tags         []string
-	Visibility   string // "public" | "unlisted"
-	CapacityCap  *int32
-	ExternalURL  string
-	CreatedAt    time.Time
+	DID         string
+	RKey        string
+	SlotURI     string
+	Title       string
+	Description string
+	Tags        []string
+	Visibility  string // "public" | "unlisted"
+	CapacityCap *int32
+	ExternalURL string
+	CreatedAt   time.Time
 }
 
 type RSVP struct {

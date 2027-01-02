@@ -153,8 +153,8 @@ func TestPgWriter_W3_Collision(t *testing.T) {
 	slotStart := time.Date(2026, 6, 1, 18, 0, 0, 0, time.UTC)
 	slot := Slot{
 		DID: "did:plc:host", RKey: "3kslotA",
-		VenueURI:  "at://did:plc:host/app.hekate.venue/3kvenueA",
-		Start:     slotStart, End: slotStart.Add(2 * time.Hour),
+		VenueURI: "at://did:plc:host/app.hekate.venue/3kvenueA",
+		Start:    slotStart, End: slotStart.Add(2 * time.Hour),
 		Status:    "open",
 		CreatedAt: time.Date(2026, 5, 2, 0, 0, 0, 0, time.UTC),
 	}
