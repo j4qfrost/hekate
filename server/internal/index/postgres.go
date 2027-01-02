@@ -281,4 +281,3 @@ func (w *PgWriter) DeleteByKey(ctx context.Context, did, collection, rkey string
 	}
 	return nil
 }
-

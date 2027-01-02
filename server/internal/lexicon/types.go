@@ -59,15 +59,15 @@ type Recurrence struct {
 
 // Slot corresponds to lexicons/app/hekate/slot.json.
 type Slot struct {
-	Type        string  `json:"$type"` // always "app.hekate.slot"
-	Venue       string  `json:"venue"` // at-uri
-	Recurrence  *string `json:"recurrence,omitempty"`
-	Start       string  `json:"start"`
-	End         string  `json:"end"`
-	Status      string  `json:"status"` // "open" | "claimed" | "cancelled"
-	ClaimedBy   *string `json:"claimedBy,omitempty"`
-	Notes       string  `json:"notes,omitempty"`
-	CreatedAt   string  `json:"createdAt"`
+	Type       string  `json:"$type"` // always "app.hekate.slot"
+	Venue      string  `json:"venue"` // at-uri
+	Recurrence *string `json:"recurrence,omitempty"`
+	Start      string  `json:"start"`
+	End        string  `json:"end"`
+	Status     string  `json:"status"` // "open" | "claimed" | "cancelled"
+	ClaimedBy  *string `json:"claimedBy,omitempty"`
+	Notes      string  `json:"notes,omitempty"`
+	CreatedAt  string  `json:"createdAt"`
 }
 
 // Event corresponds to lexicons/app/hekate/event.json.
@@ -85,8 +85,8 @@ type Event struct {
 
 // RSVP corresponds to lexicons/app/hekate/rsvp.json.
 type RSVP struct {
-	Type       string `json:"$type"` // always "app.hekate.rsvp"
-	Event      string `json:"event"` // at-uri
+	Type       string `json:"$type"`  // always "app.hekate.rsvp"
+	Event      string `json:"event"`  // at-uri
 	Status     string `json:"status"` // "going" | "maybe" | "declined"
 	GuestCount int    `json:"guestCount,omitempty"`
 	Note       string `json:"note,omitempty"`

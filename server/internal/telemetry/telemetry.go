@@ -38,10 +38,10 @@ const ServiceName = "hekate-server"
 // Config controls OTel initialisation. Construct via FromEnv() in normal
 // use; tests can build it directly.
 type Config struct {
-	OTLPEndpoint string // host:port for OTLP/gRPC; empty disables network exports
-	Insecure     bool   // skip TLS to the collector (true for local dev)
+	OTLPEndpoint   string // host:port for OTLP/gRPC; empty disables network exports
+	Insecure       bool   // skip TLS to the collector (true for local dev)
 	ServiceVersion string
-	Environment  string // e.g. "dev", "prod"; recorded as deployment.environment
+	Environment    string // e.g. "dev", "prod"; recorded as deployment.environment
 }
 
 // FromEnv reads HEKATE_OTLP_*  env vars and returns a Config.
@@ -163,11 +163,11 @@ func Meter(name string) metric.Meter {
 var (
 	registerOnce sync.Once
 
-	FirehoseEvents          metric.Int64Counter
-	FirehoseDecodeErrors    metric.Int64Counter
-	FirehoseHandleDuration  metric.Float64Histogram
-	IndexerRecords          metric.Int64Counter
-	IndexerValidationErrors metric.Int64Counter
+	FirehoseEvents              metric.Int64Counter
+	FirehoseDecodeErrors        metric.Int64Counter
+	FirehoseHandleDuration      metric.Float64Histogram
+	IndexerRecords              metric.Int64Counter
+	IndexerValidationErrors     metric.Int64Counter
 	RecurrenceSlotsMaterialized metric.Int64Counter
 )
 

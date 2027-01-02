@@ -240,7 +240,7 @@ func TestVenueToIndex(t *testing.T) {
 // indexer logs and skips), rather than silently storing garbage.
 func TestVenueToIndex_BadCoordinates(t *testing.T) {
 	cases := map[string]lexicon.GeoPoint{
-		"non-numeric lat": {Lat: "north", Lon: "139.7"},
+		"non-numeric lat":  {Lat: "north", Lon: "139.7"},
 		"lat out of range": {Lat: "95.0", Lon: "139.7"},
 		"lon out of range": {Lat: "35.0", Lon: "200.0"},
 	}

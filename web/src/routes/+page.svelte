@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { hekate } from '$lib/api';
+import { onMount } from 'svelte';
+import { hekate } from '$lib/api';
 
-  let serverOk = $state<boolean | null>(null);
+let serverOk = $state<boolean | null>(null);
 
-  onMount(async () => {
-    try {
-      serverOk = await hekate.healthz();
-    } catch {
-      serverOk = false;
-    }
-  });
+onMount(async () => {
+  try {
+    serverOk = await hekate.healthz();
+  } catch {
+    serverOk = false;
+  }
+});
 </script>
 
 <svelte:head>
